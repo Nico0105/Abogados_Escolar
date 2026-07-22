@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Scroll suave para los anclajes de la navbar */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Compensa la altura de la navbar fija al saltar a una sección */
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+body {
+  @apply bg-crema font-sans text-grisTexto antialiased;
+}
