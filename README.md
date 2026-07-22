@@ -52,7 +52,7 @@ El proyecto es detectado automáticamente por Vercel como app de Vite:
 
 ## Contacto configurado
 
-- **Email**: las consultas del formulario se pre-cargan hacia `dr_escolar@yahoo.com.ar` (vía `mailto:`).
-- **WhatsApp**: botón con mensaje pre-cargado al `+54 9 11 5669 8880`.
+- **WhatsApp** (canal principal): el formulario del modal arma el mensaje con los datos cargados y lo envía al `+54 9 11 5669 8880`. Es el único canal que llega siempre, sin depender de que el visitante tenga un cliente de correo configurado.
+- **Email** (alternativa secundaria): debajo del formulario hay un link directo a `dr_escolar@yahoo.com.ar` (vía `mailto:`). Como todo `mailto:`, solo abre un borrador en el cliente de correo del visitante — si no tiene uno configurado, no pasa nada. Por eso no es el canal principal.
 
 Ambos valores se editan en un solo lugar: `src/lib/contact.js`.

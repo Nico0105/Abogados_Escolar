@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react'
-import { mailtoLink, whatsappLink } from '../lib/contact'
+import { CONTACT_EMAIL, mailtoLink, whatsappLink } from '../lib/contact'
 
 const FORM_INICIAL = { nombre: '', email: '', mensaje: '' }
 
 /**
  * Modal con un formulario simple de consulta (nombre, email, mensaje).
- * Al enviar, abre el cliente de correo con todo pre-cargado hacia el
- * email del estudio. También ofrece contacto directo por WhatsApp.
+ * El envío va por WhatsApp: es el único canal que llega sin depender de
+ * que el visitante tenga un cliente de correo configurado en su equipo.
+ * El mail queda como alternativa secundaria, explícitamente aclarada.
  */
 export default function ConsultaModal({ open, onClose }) {
   const [form, setForm] = useState(FORM_INICIAL)
@@ -32,8 +33,9 @@ export default function ConsultaModal({ open, onClose }) {
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    // Abre el cliente de correo con destinatario, asunto y cuerpo armados
-    window.location.href = mailtoLink(form)
+    // Arma el mensaje de WhatsApp con los datos cargados en el formulario
+    const mensajeWsp = `Hola, soy ${form.nombre} (${form.email}). ${form.mensaje}`
+    window.open(whatsappLink(mensajeWsp), '_blank', 'noopener,noreferrer')
     setForm(FORM_INICIAL)
     onClose()
   }
@@ -107,24 +109,25 @@ export default function ConsultaModal({ open, onClose }) {
           />
           <button
             type="submit"
-            className="w-full rounded-lg bg-marino px-6 py-3 text-sm font-semibold text-white transition hover:bg-marino/90"
+            className="flex w-full items-center justify-center gap-2 rounded-lg bg-marino px-6 py-3 text-sm font-semibold text-white transition hover:bg-marino/90"
           >
-            Enviar consulta
+            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.9 2.2c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .2 0 .8-.3 1.4Z" />
+            </svg>
+            Enviar consulta por WhatsApp
           </button>
         </form>
 
-        {/* Alternativa: contacto directo por WhatsApp con mensaje pre-cargado */}
-        <a
-          href={whatsappLink()}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-marino/15 px-6 py-3 text-sm font-semibold text-marino transition hover:border-dorado hover:text-dorado"
-        >
-          <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.9 2.2c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .2 0 .8-.3 1.4Z" />
-          </svg>
-          Escribinos por WhatsApp
-        </a>
+        {/* Alternativa secundaria: mail, aclarando que depende del cliente de correo del visitante */}
+        <p className="mt-4 text-center text-xs text-grisTexto">
+          También podés escribirnos directo a{' '}
+          <a
+            href={mailtoLink(form)}
+            className="font-semibold text-marino underline decoration-dorado/50 underline-offset-2 hover:text-dorado"
+          >
+            {CONTACT_EMAIL}
+          </a>
+        </p>
       </div>
     </div>
   )
