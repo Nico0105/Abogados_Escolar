@@ -17,7 +17,7 @@ export default function Estudio() {
             Trayectoria que respalda
           </h2>
           <p className="mt-6 leading-relaxed">
-            Desde 2003 acompaño a empresas y familias en sus decisiones legales
+            Desde 1998 acompaño a empresas y familias en sus decisiones legales
             más importantes. Creo en el trato directo, en explicar cada paso
             sin tecnicismos y en estar disponible cuando más lo necesitás: tu
             caso lo llevo yo, no un número.

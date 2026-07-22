@@ -1,7 +1,7 @@
 import Reveal from './Reveal'
 
 const STATS = [
-  { numero: '+20', label: 'años de trayectoria' },
+  { numero: '+28', label: 'años de trayectoria' },
   { numero: '+800', label: 'casos resueltos' },
   { numero: '4', label: 'áreas de práctica' },
   { numero: '98%', label: 'clientes que vuelven' },

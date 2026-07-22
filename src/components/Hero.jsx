@@ -22,7 +22,7 @@ export default function Hero({ onSolicitarConsulta }) {
 
         <Reveal delay={200}>
           <p className="mt-6 max-w-xl text-lg leading-relaxed">
-            Asesoramiento legal corporativo, civil y comercial con más de 20
+            Asesoramiento legal corporativo, civil y comercial con más de 28
             años de trayectoria.
           </p>
         </Reveal>
